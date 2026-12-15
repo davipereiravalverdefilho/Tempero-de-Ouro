@@ -1,7 +1,7 @@
 const mysql = require("mysql2/promise");
 require("dotenv").config();
 
-const db = mysql.create.Poll({
+const db = mysql.createPool({
     host:process.env.DB_HOST,
     port: process.env.DB_PORT,
     user: process.env.DB_USER,
@@ -9,7 +9,7 @@ const db = mysql.create.Poll({
     database: process.env.DB_NAME,
     ssl: {
         rejectUnauthorized: false},
-        wailtForConnections: true,
+        waitForConnections: true,
         connectionLimit: 10
     })
 
