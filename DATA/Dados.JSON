@@ -1,34 +1,89 @@
-[
+{
+"restaurantes" :[
+
     {
-        
-    }
+     "id":"1",
+     "nome":"Tempero de Ouro - Buritis I",
+    "Unidade":"Buritis - I",
+    "localizacao":"Buritis I, Planaltina - DF"
+     
+},
+    
+{
+    "id":"2",
+    "nome":"Tempero de Ouro - Buritis II",
+    "unidade":"Buritis II",
+    "localizacao":"Quadra 02, Buritis II, Planaltina - DF"
+},
+
+{
+    "id":"3",
+    "nome":"Temppero de Ouro - Arapoanga",
+    "unidades":"Arapoanga",
+    "localizacao":"Avenida Erasmo de Castro, Arapoanga, Planaltina - DF"
+},
+
+{
+    "id":"4",
+    "nome":"Tempero de Ouro - Vale do Amanhecer ",
+    "unidades":"Vale do Amanhecer",
+    "localizacao":"Avenida São Francisco, Vale do Amanhecer, Planaltina - DF"
+},
+
+{
+     "id":"5",
+    "nome":"Tempero de Ouro - Estância",
+    "unidades":"Estância",
+    "localizacao":"Quadra 03, Estância, Planaltina - DF"
+}
+],
+"cardapio": [
+
+{
+"id":"1",
+"nome":"Galinhada",
+"descricao":"Arroz preparado com frango e temperos",
+"preco":"30.50"
+},
+
+{
+"id":"2",
+"nome":"Parmegiana",
+"descricao":"Filé empanado com molho e queijo",
+"preco":"35.50"
 
 
+},
 
+{
+"id":"3",
+"nome":"Lasanha de Carne",
+"descricao":"Massa em camadas com molho à bolonhesa e queijo.",
+"preco":"25.50"
 
+},
 
+{
+"id":"4",
+"nome":"Strogonoff",
+"descricao":"Frango em cubos com molho cremoso, acompanhado de arroz.",
+"preco":"38.50"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-]
+}],
+    "Usuario":[
+{
+    "id":"1",
+    "nome":"Adiministrador",
+    "tipo":"DEV"
+},
+{
+    "id":"2",
+    "nome":"Funcionario",
+    "tipo":"Funcionario"
+},
+{
+    "id":"3",
+    "nome":"Cliente",
+    "tipo":"Cliente"
+}]
+}

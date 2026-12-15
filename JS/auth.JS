@@ -28,7 +28,7 @@ if(formCadastro){
             mensagem.textContent = "As senhas não são iguais"
             return
         }
-    })
+    
 
     try{
         //Enviar os dados para o servidor
@@ -49,10 +49,11 @@ if(formCadastro){
             formCadastro.reset()
         }
 
-    } catch(erro){
-        mensagem.textContent = erro
-    }
-}
+        } catch(erro){
+            mensagem.textContent = erro
+        }
+    })
+};
 
 
 const formLogin = document.getElementById("formLogin")
@@ -73,8 +74,8 @@ if(formLogin){
             mensagem.textContent = "Preencha e-mail e senha"
             return
          }
-    })
-}
+    
+
 
         try{
             // Envia dados para o servidor via Servidor
@@ -99,3 +100,6 @@ if(formLogin){
             console.log(erro); // Aparece no termminal para o DEV
             mensagem.textContnent = "Erro ao conectar com o servidor" // Aparece no parágrafo para o usuário
         }
+    })
+};
+        

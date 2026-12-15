@@ -49,11 +49,6 @@ footer a {
 
 /* ----------------- */
 
-.sobre{
-     padding: 30px 20px; 
-     text-align: center;
-}
-
 .valores-lista{ 
     list-style: none;
     padding: 0;
@@ -221,6 +216,141 @@ main {
     padding: 50px 20px;
 }
 
+/* PÁGINA SOBRE */
+.sobre {
+    width: 100%;
+    min-height: 80vh;
+
+    background-color: #171717;
+    color: #eeeeee;
+
+    padding: 80px 8%;
+}
+
+/* APRESENTAÇÃO */
+
+.apresentacao {
+    max-width: 950px;
+    margin: 0 auto 65px;
+
+    text-align: center;
+}
+
+.subtitulo {
+    color: #D6A832;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.apresentacao h1 {
+    color: #D6A832;
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+.apresentacao p {
+    color: #cccccc;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* MISSÃO E VISÃO */
+
+.missao,
+.visao {
+    max-width: 850px;
+    margin: 0 auto 45px;
+
+    text-align: center;
+}
+
+.missao h2,
+.visao h2,
+.valores h2 {
+    color: #D6A832;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.missao p,
+.visao p {
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* VALORES */
+
+.valores {
+    max-width: 1050px;
+    margin: 65px auto 0;
+
+    text-align: center;
+}
+
+.cards-valores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+
+    margin-top: 35px;
+}
+
+/* CARTÕES */
+
+.card-valor {
+    background-color: #222222;
+
+    border: 1px solid #383838;
+    border-top: 3px solid #D6A832;
+
+    border-radius: 8px;
+
+    padding: 35px 20px;
+
+    transition: 0.3s;
+}
+
+.card-valor:hover {
+    transform: translateY(-8px);
+    border-color: #D6A832;
+}
+
+.card-valor h3 {
+    color: #D6A832;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card-valor p {
+    color: #bbbbbb;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .sobre {
+        padding: 50px 6%;
+    }
+
+    .apresentacao h1 {
+        font-size: 32px;
+    }
+
+    .apresentacao p {
+        font-size: 15px;
+    }
+
+    .cards-valores {
+        grid-template-columns: 1fr;
+    }
+
+}
+
 /* FORMULÁRIO */
 
 .formulario {
@@ -341,6 +471,12 @@ footer {
     color: #aaaaaa;
     text-align: center;
     padding: 25px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    font-size: 14px;
 }
 
 /* RESPONSIVIDADE */
@@ -362,6 +498,267 @@ footer {
 
     .contato {
         padding: 35px 20px;
+    }
+
+}
+
+/* Cardapio*/
+.lanche{
+    padding: 15px;
+    margin: 15px;
+    border: 15px solid whitesmoke;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.lanche img{   
+    
+    display: block;
+    width: 750px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 15px auto;
+
+}
+
+
+.lanche:hover {
+    transform: translateY(-3px); /* Sobe um pouco */
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12); /* Projecao de sombras*/
+}
+
+.lanche{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(92, 92, 92);
+    transition: 0.2s; /* Hover suave */
+    padding: 20px;
+    margin: 10px;
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* ÁREA PRINCIPAL DO LOGIN */
+
+.login-container {
+    min-height: 75vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+/* CAIXA DE LOGIN */
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+
+    background-color: #222222;
+
+    border: 1px solid #383838;
+    border-top: 4px solid #D6A832;
+
+    border-radius: 12px;
+
+    padding: 40px;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+}
+
+/* TÍTULO */
+
+.login-box h1 {
+    color: #D6A832;
+    font-size: 30px;
+
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.login-descricao {
+    color: #BBBBBB;
+    text-align: center;
+
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* CAMPOS */
+
+.login-campo {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 25px;
+}
+
+.login-campo label {
+    color: #BBBBBB;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.login-campo input {
+    background-color: #171717;
+
+    border: 1px solid #444444;
+    border-radius: 6px;
+
+    padding: 14px;
+
+    color: white;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+.login-campo input:focus {
+    border-color: #D6A832;
+}
+
+.login-campo input::placeholder {
+    color: #777777;
+}
+
+/* BOTÃO ENTRAR */
+
+.login-box button {
+    width: 100%;
+
+    background-color: #D6A832;
+    color: #171717;
+
+    border: none;
+    border-radius: 6px;
+
+    padding: 15px;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background-color: #F0C75E;
+    transform: translateY(-2px);
+}
+
+/* LINK DE CADASTRO */
+
+.cadastro-link {
+    color: #BBBBBB;
+
+    font-size: 13px;
+    text-align: center;
+
+    margin-top: 25px;
+}
+
+.cadastro-link a {
+    color: #D6A832;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cadastro-link a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+
+    .login-box {
+        padding: 30px 22px;
+    }
+
+    .login-box h1 {
+        font-size: 25px;
+    }
+
+}
+
+/* ==================================
+   PÁGINA DE CADASTRO
+================================== */
+
+.cadastro-box {
+
+    max-width: 480px;
+
+    padding: 40px;
+
+}
+
+/* TÍTULO */
+
+.cadastro-box h1 {
+
+    font-size: 30px;
+
+    margin-bottom: 12px;
+
+}
+
+/* DESCRIÇÃO */
+
+.cadastro-box .login-descricao {
+
+    margin-bottom: 30px;
+
+}
+
+/* CAMPOS */
+
+.cadastro-box .login-campo {
+
+    margin-bottom: 20px;
+
+}
+
+/* BOTÃO */
+
+.cadastro-box button {
+
+    margin-top: 10px;
+
+}
+
+/* MENSAGENS */
+
+#mensagemCadastro {
+
+    color: #D6A832;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    margin-bottom: 15px;
+
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+
+    .cadastro-box {
+
+        padding: 30px 22px;
+
     }
 
 }

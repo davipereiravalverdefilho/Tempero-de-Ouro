@@ -113,58 +113,100 @@
     })    
     // Define a rota POST "/Login"
     // Aponta para login.html
-    app.post("/login",async (req,res) => {
+    app.post("/login", async (req, res) => {
+
         try {
-            const email = req.body.email;
-            const senha = req.body.senha;
 
-            if(!email || !senha){
-                return res.status(400).json({mensagem: "Preencha todos os campos"})
-            }
+            const { email, senha } = req.body;
 
-            // Cria uma array[rows] e guardo dentro o resultado do SELECT
-            const [rows] = await db.execute("SELECT id,nome,email,senha FROM tb_usuarios WHERE email = ?", [email])
-            // Busca se o email existe no banco e retorna id
+            // VALIDAÇÃO DOS CAMPOS
 
-            // Retorna 401 se não achar usuário com esse email
-            if(rows.length ===0){
-                return res.status(401).json({erro: "Usuário não encontrado"})
-            }
-
-            const usuario = rows[0]; // Pega o primeiro(e único) resultado da consulta SQL
-
-            // Descriptografa a senha e guarda dentro de uma variável
-            const senhaCorreta = await bcrypt.compare(senha, usuario.senha)
-            // Compara a senha digitada no form com a senhaHash salva no banco (true/false)
-
-            if(!senhaCorreta){
-                // senhaHash for diferente da senha digitada = false
-                return res.status(401).json({erro: "Senha inválida!"})
-            }
-            // Verifica se existe uma sessão ativa
-            app.get("/me", (req,res) => {
-                if(!req.session.usuario){
-                    return res.status(401).json({logado: false});
-                }
-                res.json({
-                    logado: true,
-                    usuario: req.session.usuario
+            if (!email || !senha) {
+                return res.status(400).json({
+                    erro: "Preencha todos os campos!"
                 });
-            });
-            res.status(200).json({mensagem: "Login realizado com sucesso!"})
-            // status 200 => sucesso
+            }
 
-        } catch(erro){
-        console.error(erro); // Aparece no terminal
-        res.status(500).json({erro: "Erro ao fazer login"})
+            // BUSCA O USUÁRIO NO BANCO
+
+            const [rows] = await db.execute(
+                "SELECT id, nome, email, senha FROM tb_usuarios WHERE email = ?",
+                [email]
+            );
+
+            if (rows.length === 0) {
+                return res.status(401).json({
+                    erro: "Usuário não encontrado!"
+                });
+            }
+
+            const usuario = rows[0];
+
+            // COMPARA A SENHA
+
+            const senhaCorreta = await bcrypt.compare(
+                senha,
+                usuario.senha
+            );
+
+            if (!senhaCorreta) {
+                return res.status(401).json({
+                    erro: "Senha inválida!"
+                });
+            }
+
+            // CRIA A SESSÃO DO USUÁRIO
+
+            req.session.usuario = {
+                id: usuario.id,
+                nome: usuario.nome,
+                email: usuario.email
+            };
+
+            // RETORNA SUCESSO
+
+            res.status(200).json({
+                mensagem: "Login realizado com sucesso!",
+                usuario: req.session.usuario
+            });
+
+        } catch (erro) {
+
+            console.error(erro);
+
+            res.status(500).json({
+                erro: "Erro ao fazer login!"
+            });
+
         }
-    })  
+
+    }); 
 
         // 9 - Inicia o servidor na porta 3000
         // Depois disso, o servidor fica "ouvindo" por novas mensagens
-        app.listen(3000, ()=>{
-            console.log("Servidor rodando em http://localhost:3000");
+
+    app.post("/logout", (req, res) => {
+
+        req.session.destroy((erro) => {
+
+            if (erro) {
+
+                return res.status(500).json({
+                    erro: "Erro ao encerrar sessão!"
+                });
+
+            }
+
+            res.clearCookie("edutech.sid");
+
+            res.json({
+                mensagem: "Logout realizado com sucesso!"
+            });
+
         });
+
+    });
+ 
         app.post("/logout", (req,res) => {
             req.session.destroy((erro) => {
                 if(erro){
@@ -173,4 +215,8 @@
                 res.clearCookie("edutech.sid");
                 res.json({mensagem: "Logout realizado"});
             });
+        });
+
+        app.listen(3000, ()=>{
+            console.log("Servidor rodando em http://localhost:3000");
         });
