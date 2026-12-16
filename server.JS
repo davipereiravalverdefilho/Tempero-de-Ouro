@@ -52,25 +52,46 @@
     app.use(session(sessionConfig));
 
     // Quando o form enviar dados para /contato, 
-    app.post("/contato", async (req,res) => {
-        try{
-            const {nome,email,mensagem} = req.body;
-            // Valida os campos e evita textos apenas com espaços
-            if(typeof nome !== "string" || typeof email !== "string" ||
-            typeof mensagem !== "string" || !nome.trim() ||
-            !email.trim() || !mensagem.trim()){
-                return res.status(400).json({erro: "Preencha todos os campos!"});
+    app.post("/contato", async (req, res) => {
+
+        try {
+
+            const { nome, email, assunto, mensagem } = req.body;
+
+            if (
+                typeof nome !== "string" ||
+                typeof email !== "string" ||
+                typeof assunto !== "string" ||
+                typeof mensagem !== "string" ||
+                !nome.trim() ||
+                !email.trim() ||
+                !assunto.trim() ||
+                !mensagem.trim()
+            ) {
+                return res.status(400).json({
+                    erro: "Preencha todos os campos!"
+                });
             }
-            // Insere os dados no banco de dados
+
             await db.execute(
-                "INSERT INTO tb_contatos(nome,email,mensagem) VALUES(?,?,?)",
-                [nome,email,mensagem]
+                "INSERT INTO tb_contatos(nome,email,assunto,mensagem) VALUES(?,?,?,?)",
+                [nome, email, assunto, mensagem]
             );
-            res.status(201).json({mensagem: "Mensagem enviada com sucesso!"});
-        } catch(erro){
+
+            res.status(201).json({
+                mensagem: "Mensagem enviada com sucesso!"
+            });
+
+        } catch (erro) {
+
             console.error(erro);
-            res.status(500).json({erro: "Erro ao enviar mensagem!"});
+
+            res.status(500).json({
+                erro: "Erro ao enviar mensagem!"
+            });
+
         }
+
     });
     
     // Define a rota POST "/Cadastro"   
@@ -87,7 +108,7 @@
         }
 
         // Crio uma array[rows] e guardo dentro o resultado do select       
-        const [rows] = await db.execute("SELECT id FROM tb_usuarios WHERE email = ?", [email]);
+        const [rows] = await db.execute("SELECT id FROM tb_cliente WHERE email = ?", [email]);
         // busca se o email existe no banco e retorna o id
 
         if(rows.length > 0){
@@ -97,7 +118,7 @@
         // Criptografa a senmha e guarda dentro da variável
         const senhaHash = await bcrypt.hash(senha, 10); // gera o hash da senha com custo 10(mais seguro)
 
-        await db.execute("INSERT INTO tb_usuarios(nome,email,senha) VALUES(?,?,?)", [nome,email,senhaHash]);
+        await db.execute("INSERT INTO tb_cliente(nome,email,senha) VALUES(?,?,?)", [nome,email,senhaHash]);
         // Substitui os "?" pelos valores reais vindos do form
 
         res.status(201).json({mensagem:"Usuário cadastrado com sucesso!"});
@@ -129,7 +150,7 @@
             // BUSCA O USUÁRIO NO BANCO
 
             const [rows] = await db.execute(
-                "SELECT id, nome, email, senha FROM tb_usuarios WHERE email = ?",
+                "SELECT id, nome, email, senha FROM tb_cliente WHERE email = ?",
                 [email]
             );
 
