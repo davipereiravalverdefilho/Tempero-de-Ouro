@@ -18,6 +18,8 @@ if (formContato) {
         const assunto = document.getElementById("assunto").value;
         const mensagem = document.getElementById("mensagem").value.trim();
 
+        console.log(nome,email,assunto,mensagem);
+
         // Validação dos campos
         if (!nome || !email || !assunto || !mensagem) {
             alert("Preencha todos os campos!");

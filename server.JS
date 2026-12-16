@@ -73,19 +73,14 @@
                 });
             }
 
-            await db.execute(
-                "INSERT INTO tb_contatos(nome,email,assunto,mensagem) VALUES(?,?,?,?)",
-                [nome, email, assunto, mensagem]
-            );
+            await db.execute("INSERT INTO tb_contatos(nome,email,assunto,mensagem) VALUES(?,?,?,?)",[nome, email, assunto, mensagem]);
 
             res.status(201).json({
                 mensagem: "Mensagem enviada com sucesso!"
             });
 
         } catch (erro) {
-
             console.error(erro);
-
             res.status(500).json({
                 erro: "Erro ao enviar mensagem!"
             });
