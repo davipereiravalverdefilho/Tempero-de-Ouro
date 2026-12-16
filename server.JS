@@ -1,22 +1,22 @@
-    // 1 - Importa o Express - ele CRIA e GERENCIA o nosso SERVIDOR
+    // Importa o Express - ele CRIA e GERENCIA o nosso SERVIDOR
     const express = require("express");
 
-    // 2 - Importa o CORS - permite que o navegador "converse com o servidor"
+    // Importa o CORS - permite que o navegador "converse com o servidor"
     const cors = require("cors");
 
-    // 3 - Importa a conexão com o banco de dados
+    // Importa a conexão com o banco de dados
     const db = require("./db.JS");
 
-    // 4 - Impoorta o session que permite gerenciar sessões de usuário
+    // Impoorta o session que permite gerenciar sessões de usuário
     const session = require("express-session");
 
-    // 5 - Importa o bcrypt para criptografar e comparar/descriptografar senhas
+    // Importa o bcrypt para criptografar e comparar/descriptografar senhas
     const bcrypt = require("bcryptjs");
 
-    // 6 - Cria o SERVIDOR  (como ligar um PC)
+    // Cria o SERVIDOR  (como ligar um PC)
     const app = express();
 
-    // 7 - Cria uma lista de instâncias de conexões com FRONT-END
+    // Cria uma lista de instâncias de conexões com FRONT-END
     const listOrigins = [
         "http://localhost:5500", //Ambiente local LiveServer
         "http://127.0.0.1:5500", //Ambiente local LiveServer
@@ -24,7 +24,7 @@
         "https://davipereiravalverdefilho.github.io" // Dominio do FRONT-END em produção
     ]
 
-    // 8 - Ativa o CORS  - libera a comunicação entre front-end e back-end
+    // Ativa o CORS  - libera a comunicação entre front-end e back-end
     app.use(cors({
         origin: listOrigins, // Só aceita requisições dessas origens
         credentials: true,// Permite enviar cookies
@@ -32,11 +32,11 @@
         allowedHeaders: ["Content-Type","Authorization"] // Cabeçalhos aceitos
     }));
 
-    // 9 - Ativa o leitor de JSON 
-    //   - permite entender os dados recebidos sem isso, o servidor não consegue ler o que o form envia
+    // Ativa o leitor de JSON 
+    // permite entender os dados recebidos sem isso, o servidor não consegue ler o que o form envia
     app.use(express.json());
 
-    // 10 - Configuração de Sessão (do navegador)
+    // Configuração de Sessão (do navegador)
     const sessionConfig = {
         secret: process.env.SESSION_SECRET, // Chave secreta que protege sua sessão
         resave: false, // Não salva a sessão se não houver alterações
@@ -48,13 +48,10 @@
         }
     }
 
-    // 11 - Configura a sessão do Servidor
+    // Configura a sessão do Servidor
     app.use(session(sessionConfig));
 
-    // 10 - Define a rota do tipo POST "/contato"
     // Quando o form enviar dados para /contato, 
-    // essa função executa 
-    // Recebe e salva os dados do formulário
     app.post("/contato", async (req,res) => {
         try{
             const {nome,email,mensagem} = req.body;
@@ -75,7 +72,8 @@
             res.status(500).json({erro: "Erro ao enviar mensagem!"});
         }
     });
-        
+    
+    // Define a rota POST "/Cadastro"   
     app.post("/cadastro",async (req,res) => {
         try{
             //const nome = req.body.nome
@@ -111,6 +109,7 @@
             res.status(500).json({erro:"Erro a ocadastrar usuário!"})
         }
     })    
+    
     // Define a rota POST "/Login"
     // Aponta para login.html
     app.post("/login", async (req, res) => {
