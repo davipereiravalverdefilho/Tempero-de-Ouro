@@ -511,17 +511,18 @@ footer {
     text-align: center;
 }
 
-.lanche img{   
-    
+
+.lanche img {
     display: block;
-    width: 100%; 
+    width: 100%;
     max-width: 750px;
-    height: 500px;
+    height: auto;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
     border-radius: 10px;
     margin: 15px auto;
-
 }
+
 
 
 .lanche:hover {
