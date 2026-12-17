@@ -514,7 +514,8 @@ footer {
 .lanche img{   
     
     display: block;
-    width: 750px;
+    width: 100%; 
+    max-width: 750px;
     height: 500px;
     object-fit: cover;
     border-radius: 10px;
